@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibes &amp; Growth &mdash; Adolescent Recovery Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --text:       #1C1917;
+            --text-2:     #57534E;
+            --text-3:     #A8A29E;
+            --accent:     #917530;
+            --accent-bg:  #F6F2E8;
+            --cool:       #4A5899;
+            --cool-bg:    #ECEEF5;
+            --border:     #E7E5E4;
+            --bg:         #FAFAF7;
+            --surface:    #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body::before {
+            content: '';
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--cool) 100%);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        /* ---- Header ---- */
+        .header { margin-bottom: 2.5rem; }
+        .header-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-2);
+            font-weight: 400;
+        }
+
+        /* ---- Nav ---- */
+        .nav {
+            display: flex;
+            gap: 0.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav button {
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.75rem 1rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-3);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .nav button:hover { color: var(--text-2); }
+        .nav button.active {
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom-color: var(--accent);
+        }
+
+        /* ---- Pages ---- */
+        .page { display: none; }
+        .page.active { display: block; animation: appear 0.25s ease; }
+        @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ---- Typography ---- */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.5rem;
+        }
+        .section-label.warm { color: var(--accent); }
+        .section-label.cool { color: var(--cool); }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+        }
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .body-text {
+            font-size: 0.95rem;
+            color: var(--text-2);
+            line-height: 1.8;
+        }
+        .body-text + .body-text { margin-top: 0.75rem; }
+        .body-text strong { color: var(--text); font-weight: 600; }
+
+        .timing {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-3);
+            float: right;
+            margin-top: 0.2rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2.5rem 0;
+        }
+
+        /* ---- Callout ---- */
+        .callout {
+            border-left: 3px solid var(--border);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .callout.warm { border-left-color: var(--accent); background: var(--accent-bg); }
+        .callout.cool { border-left-color: var(--cool); background: var(--cool-bg); }
+        .callout .callout-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.4rem;
+        }
+        .callout.warm .callout-label { color: var(--accent); }
+        .callout.cool .callout-label { color: var(--cool); }
+        .callout p { font-size: 0.9rem; color: var(--text-2); line-height: 1.7; }
+        .callout p strong { color: var(--text); }
+
+        /* ---- Steps ---- */
+        .steps { margin: 1.5rem 0; }
+        .step {
+            display: flex;
+            gap: 1rem;
+            align-items: baseline;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-3);
+            flex-shrink: 0;
+            width: 1.5rem;
+            text-align: right;
+        }
+        .step-content { flex: 1; }
+        .step-q { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .step-hint { font-size: 0.82rem; color: var(--text-3); margin-top: 0.15rem; line-height: 1.6; }
+
+        /* ---- Accordion ---- */
+        .accordion { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .acc-item { border-bottom: 1px solid var(--border); }
+        .acc-item:last-child { border-bottom: none; }
+        .acc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            background: var(--surface);
+            transition: background 0.15s;
+            user-select: none;
+        }
+        .acc-header:hover { background: var(--bg); }
+        .acc-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .acc-icon { font-size: 1.1rem; color: var(--text-3); transition: transform 0.2s; font-weight: 300; line-height: 1; }
+        .acc-item.open .acc-icon { transform: rotate(45deg); }
+        .acc-body { display: none; padding: 0 1.25rem 1.25rem; background: var(--surface); }
+        .acc-item.open .acc-body { display: block; }
+        .acc-body p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .acc-body p + p { margin-top: 0.75rem; }
+        .acc-body ul { list-style: none; margin-top: 0.5rem; }
+        .acc-body ul li {
+            font-size: 0.9rem;
+            color: var(--text-2);
+            line-height: 1.75;
+            padding-left: 1rem;
+            position: relative;
+        }
+        .acc-body ul li::before {
+            content: '\00B7';
+            position: absolute;
+            left: 0;
+            color: var(--text-3);
+        }
+        .acc-body .aside {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-3);
+            padding-left: 1rem;
+            border-left: 2px solid var(--border);
+        }
+
+        /* ---- Letter blocks ---- */
+        .letter-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+        .letter-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+        .letter-card:hover { border-color: var(--accent); }
+        .letter-card.active { border-color: var(--accent); }
+        .letter-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--surface);
+        }
+        .letter-char {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            width: 2rem;
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .letter-card.cool-card .letter-char { color: var(--cool); }
+        .letter-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .letter-brief {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            margin-top: 0.1rem;
+        }
+        .letter-detail {
+            display: none;
+            padding: 1.25rem;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+        }
+        .letter-card.active .letter-detail { display: block; }
+        .letter-detail p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .letter-detail p + p { margin-top: 0.75rem; }
+        .letter-detail .aside {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-3);
+            padding-left: 1rem;
+            border-left: 2px solid var(--border);
+        }
+
+        /* ---- Scenario cards ---- */
+        .scenario-stack { margin: 1.5rem 0; }
+        .scenario-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+        .scenario-body {
+            padding: 1.5rem 1.5rem 1.25rem;
+            background: var(--surface);
+        }
+        .scenario-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            margin-bottom: 0.75rem;
+        }
+        .scenario-tag.abc { color: var(--accent); background: var(--accent-bg); }
+        .scenario-tag.please { color: var(--cool); background: var(--cool-bg); }
+        .scenario-text {
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+        .scenario-reveal {
+            display: none;
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .scenario-reveal.show { display: block; }
+        .scenario-reveal p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .reveal-btn-row {
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+        .reveal-btn {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--surface);
+            color: var(--text-3);
+            transition: background 0.15s, color 0.15s;
+        }
+        .reveal-btn:hover { background: var(--bg); color: var(--text-2); }
+        .reveal-btn.revealed { color: var(--accent); background: var(--accent-bg); cursor: default; }
+
+        /* ---- Discussion ---- */
+        .questions { margin: 1.5rem 0; }
+        .question { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .question:last-child { border-bottom: none; }
+        .question-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.3rem; }
+        .question-text { font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.7; }
+        .question-note { font-size: 0.82rem; font-style: italic; color: var(--text-3); margin-top: 0.3rem; }
+
+        /* ---- Options grid ---- */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+        .option {
+            background: var(--surface);
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .option:hover { background: var(--bg); }
+        .option.selected { background: var(--accent-bg); }
+        .option-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+        .option-desc {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            line-height: 1.5;
+        }
+
+        /* ---- Spectrum visualization ---- */
+        .spectrum-container { margin: 1.5rem 0; }
+        .spectrum-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+        .spectrum-item:hover { border-color: var(--accent); }
+        .spectrum-item.active { border-color: var(--accent); }
+        .spectrum-header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background: var(--surface);
+        }
+        .spectrum-left {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--cool);
+            text-align: left;
+        }
+        .spectrum-middle {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding: 0.2rem 0.6rem;
+            background: var(--accent-bg);
+            border-radius: 3px;
+        }
+        .spectrum-right {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--cool);
+            text-align: right;
+        }
+        .spectrum-bar {
+            height: 3px;
+            background: linear-gradient(90deg, var(--cool), var(--accent) 50%, var(--cool));
+            opacity: 0.4;
+        }
+        .spectrum-item.active .spectrum-bar { opacity: 1; }
+        .spectrum-detail {
+            display: none;
+            padding: 1.25rem;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+        }
+        .spectrum-item.active .spectrum-detail { display: block; }
+        .spectrum-detail p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .spectrum-detail p + p { margin-top: 0.75rem; }
+        .spectrum-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+        .spectrum-col-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.25rem;
+        }
+        .spectrum-col-label.warn { color: var(--cool); }
+        .spectrum-col-label.good { color: var(--accent); }
+        .spectrum-col-text {
+            font-size: 0.85rem;
+            color: var(--text-2);
+            line-height: 1.7;
+        }
+
+        /* ---- Voting game ---- */
+        .game-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0 0.75rem;
+        }
+        .game-counter {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-3);
+            white-space: nowrap;
+        }
+        .game-bar-wrap {
+            flex: 1;
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .game-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+        .game-score-display {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .scenario-tricky {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--cool);
+            background: var(--cool-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            margin-bottom: 0.75rem;
+        }
+        .vote-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-top: 1px solid var(--border);
+        }
+        .vote-btn {
+            padding: 1.1rem 0.75rem;
+            border: none;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, opacity 0.15s;
+            background: var(--surface);
+            color: var(--text-2);
+        }
+        .vote-btn:not(:last-child) { border-right: 1px solid var(--border); }
+        .vote-btn.extreme-left:not(:disabled):hover { background: var(--accent-bg); color: var(--accent); }
+        .vote-btn.middle-btn:not(:disabled):hover { background: var(--cool-bg); color: var(--cool); }
+        .vote-btn.extreme-right:not(:disabled):hover { background: var(--accent-bg); color: var(--accent); }
+        .vote-btn.correct.extreme-left { background: var(--accent-bg); color: var(--accent); }
+        .vote-btn.correct.middle-btn { background: var(--cool-bg); color: var(--cool); }
+        .vote-btn.correct.extreme-right { background: var(--accent-bg); color: var(--accent); }
+        .vote-btn.wrong { opacity: 0.3; }
+        .vote-btn:disabled { cursor: default; }
+        .reveal-panel {
+            display: none;
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .reveal-panel.show { display: block; }
+        .reveal-verdict {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .reveal-verdict.is-middle { color: var(--cool); }
+        .reveal-verdict.is-extreme { color: var(--accent); }
+        .reveal-why {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.75;
+        }
+        .game-controls { text-align: right; margin: 0 0 1rem; }
+        .game-next-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--accent);
+            cursor: pointer;
+            padding: 0.5rem 0;
+            transition: opacity 0.15s;
+        }
+        .game-next-btn:hover { opacity: 0.7; }
+
+        /* ---- Page nav ---- */
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .page-nav button {
+            background: none; border: none; font-family: inherit;
+            font-size: 0.9rem; font-weight: 500; color: var(--accent);
+            cursor: pointer; padding: 0.5rem 0; transition: opacity 0.15s;
+        }
+        .page-nav button:hover { opacity: 0.7; }
+        .page-nav .ghost { visibility: hidden; }
+
+        /* ---- Footer ---- */
+        .footer {
+            margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+            text-align: center; font-size: 0.8rem; color: var(--text-3); line-height: 1.8;
+        }
+        .footer strong { color: var(--text-2); font-weight: 600; }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 600px) {
+            .container { padding: 2rem 1.25rem 3rem; }
+            h1 { font-size: 1.8rem; }
+            .options-grid { grid-template-columns: 1fr; }
+            .spectrum-header { grid-template-columns: 1fr; gap: 0.25rem; text-align: center !important; }
+            .spectrum-left, .spectrum-right { text-align: center !important; }
+            .spectrum-cols { grid-template-columns: 1fr; }
+            .vote-row { grid-template-columns: 1fr; }
+            .vote-btn:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="header-label">Adolescent Recovery Group</div>
+        <h1>Vibes &amp; Growth</h1>
+        <p class="subtitle">Acceptance, change, and why you need both.</p>
+    </header>
+
+    <nav class="nav">
+        <button class="active" onclick="showPage(0, this)">Welcome</button>
+        <button onclick="showPage(1, this)">Vibes</button>
+        <button onclick="showPage(2, this)">Growth</button>
+        <button onclick="showPage(3, this)">The Game</button>
+        <button onclick="showPage(4, this)">Closing</button>
+    </nav>
+
+
+    <!-- ======================== WELCOME ======================== -->
+    <div class="page active">
+
+        <div class="section-label warm">Welcome</div>
+        <h2><span class="timing">8 to 10 min</span>About today</h2>
+        <p class="body-text">Today we're talking about two things that sound like opposites: <strong>vibes</strong> and <strong>growth</strong>.</p>
+        <p class="body-text">Vibes means sitting with what is. Not pretending everything is fine. Just noticing where you are without adding a fight on top of it.</p>
+        <p class="body-text">Growth means doing something about it. Making a move. Choosing a direction, even when you're not sure.</p>
+        <p class="body-text">Most of us lean hard toward one side. Some people accept everything and never push for change. Others are constantly trying to fix themselves and never stop to breathe. Recovery asks for both, and that's what makes it hard.</p>
+
+        <div class="callout warm">
+            <div class="callout-label">Confidentiality</div>
+            <p>What's shared here stays here. Names, stories, details, all of it is protected. The only exception is safety.</p>
+        </div>
+
+        <div class="callout">
+            <p><strong>You can pass at any point.</strong> No explanation needed. If something doesn't fit right now, say "pass" and we move on.</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Check-in</div>
+        <h2><span class="timing">10 to 12 min</span>Bridge questions</h2>
+        <p class="body-text">Share your name, then take these one at a time.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-q">What's one thing you've stopped fighting recently, even a little?</div>
+                    <div class="step-hint">Could be a person, a situation, a feeling, a fact about yourself. Not looking for recovery wins here, just anything.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-q">When was the last time you changed something because YOU wanted to, not because someone told you to?</div>
+                    <div class="step-hint">Small counts. Rearranging your room, dropping a habit, starting something new.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-q">Right now, do you need more vibes or more growth?</div>
+                    <div class="step-hint">No right answer. "Both" and "I don't know" are fine.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button class="ghost">&#8592; Back</button>
+            <button onclick="showPage(1, navBtns[1])">Vibes &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== VIBES ======================== -->
+    <div class="page">
+
+        <div class="section-label warm">Acceptance</div>
+        <h2><span class="timing">12 to 15 min</span>What vibes actually means</h2>
+        <p class="body-text">Vibes is not "everything happens for a reason." It is not forced positivity or pretending the hard thing isn't hard.</p>
+        <p class="body-text">Vibes means <strong>acknowledging what is true right now</strong> without burning energy trying to argue with reality. You can't argue with rain. You can notice it, grab an umbrella, decide to stay inside. But standing outside yelling at the sky just gets you wet and angry.</p>
+        <p class="body-text">In DBT, this concept is called <strong>radical acceptance</strong>. Radical because it goes all the way down. You accept the thing, you accept that you don't like the thing, and you accept that accepting the thing is hard.</p>
+
+        <div class="accordion">
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <span class="acc-title">Accepting your body right now</span>
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    <p>Acceptance does not mean you stop taking care of yourself. It means you stop making war against the body that's carrying you through today.</p>
+                    <p>Your body changed. That's a fact. Acceptance is letting that fact exist without building a story about what it means about you as a person.</p>
+                    <p class="aside">This is one of the hardest places to practice acceptance in recovery because the eating disorder has very specific opinions about what your body should be. Acceptance isn't agreeing with those opinions. It's choosing not to fight reality while you figure out what actually matters.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <span class="acc-title">Accepting a hard meal</span>
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    <p>The meal was hard. That's a fact. Acceptance means letting it be hard without deciding it means you're failing.</p>
+                    <p>Hard meals happen. They happen early in recovery and they happen years in. The skill isn't making every meal easy. The skill is letting a hard meal be hard and then moving through the next hour anyway.</p>
+                    <p class="aside">Notice the difference between "that meal was hard" and "I can't do this." The first one is vibes. The second one is a story your brain is adding.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <span class="acc-title">Accepting that recovery isn't linear</span>
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    <p>You can know this intellectually and still feel wrecked when things go sideways. That gap between knowing and feeling is exactly where acceptance lives.</p>
+                    <p>A setback does not erase what came before it. Progress and struggle can coexist. If you wait for recovery to feel like a straight line, you'll be waiting a long time.</p>
+                    <p class="aside">When someone says "I know recovery isn't linear, but..." pay attention to what comes after the "but." That's usually the thing that needs acceptance.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>Watch for teens who use acceptance language as a shield: "I've already accepted myself" deployed to avoid sitting with discomfort or doing the meal plan. That's not acceptance. That's willfulness wearing acceptance as a costume. Name it gently if you see it.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(0, navBtns[0])">&#8592; Welcome</button>
+            <button onclick="showPage(2, navBtns[2])">Growth &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== GROWTH ======================== -->
+    <div class="page">
+
+        <div class="section-label cool">Change</div>
+        <h2><span class="timing">10 to 12 min</span>What growth actually means</h2>
+        <p class="body-text">Growth is not performing recovery for your treatment team. It is not white-knuckling through every meal to prove you're doing well. That kind of effort burns out fast because it's built on someone else's expectations, not your own.</p>
+        <p class="body-text"><strong>Growth means choosing to do something different because you decided it matters.</strong> The change that sticks comes from you. Everything else is compliance, and compliance has an expiration date.</p>
+
+        <h3>Willingness vs. willfulness</h3>
+        <p class="body-text">These are DBT terms, but the concept is straightforward.</p>
+
+        <div class="accordion">
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <span class="acc-title">Willingness</span>
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    <p>Showing up even when it's hard. Trying the skill even when it feels pointless. Eating the snack even when your brain is loud.</p>
+                    <p>Willingness doesn't mean you want to do it. It means you do it anyway because you've decided that the direction matters more than the discomfort.</p>
+                    <p class="aside">Willingness is quiet. It looks like someone sitting with a meal they don't want, breathing through it, and finishing. No announcement required.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <span class="acc-title">Willfulness</span>
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    <p>Digging in. Refusing to try because you've already decided it won't work.</p>
+                    <p>Willfulness has a sneaky second form: trying so hard that you burn out, then using that burnout as proof the whole thing is pointless. Perfectionism disguised as effort is still willfulness.</p>
+                    <p class="aside">If your recovery has a "prove it" energy, where every meal and every skill use has to be perfect or it doesn't count, that's worth examining. Growth isn't a performance.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <span class="acc-title">Why this matters in recovery</span>
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    <p>Eating disorders live in extremes. All control or no control. Total restriction or total chaos. Willingness is the middle: you hold the discomfort, you don't let it run the show, and you keep moving.</p>
+                    <p>The question isn't "do I feel like doing this?" The question is "am I willing?"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout warm">
+            <div class="callout-label">Clinical note</div>
+            <p>Teens who are "all growth" often present as model patients: compliant, goal-oriented, tracking every metric. Look for rigidity underneath the effort. If the change strategy leaves no room for imperfection, it's the eating disorder running the recovery.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(1, navBtns[1])">&#8592; Vibes</button>
+            <button onclick="showPage(3, navBtns[3])">The Game &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== THE GAME ======================== -->
+    <div class="page">
+
+        <div class="section-label warm">Practice</div>
+        <h2><span class="timing">15 to 18 min</span>Vibes, growth, or both?</h2>
+        <p class="body-text">For each scenario, decide: does this moment call for <strong>vibes</strong> (acceptance), <strong>growth</strong> (change), or <strong>both</strong>? Vote first, then we'll talk about it.</p>
+
+        <div class="game-meta">
+            <span class="game-counter"><span id="game-n">1</span> of 7</span>
+            <div class="game-bar-wrap"><div class="game-bar-fill" id="game-bar"></div></div>
+            <span class="game-score-display"><span id="game-right">0</span> correct</span>
+        </div>
+
+        <div class="scenario-card">
+            <div class="scenario-body">
+                <span class="scenario-tricky" id="scenario-tricky" style="display:none;">Tricky one</span>
+                <p class="scenario-text" id="scenario-text"></p>
+            </div>
+            <div class="vote-row">
+                <button class="vote-btn extreme-left" id="btn-left" onclick="vote('left')">Vibes</button>
+                <button class="vote-btn middle-btn" id="btn-middle" onclick="vote('middle')">Both</button>
+                <button class="vote-btn extreme-right" id="btn-right" onclick="vote('right')">Growth</button>
+            </div>
+            <div class="reveal-panel" id="reveal-panel">
+                <div class="reveal-verdict" id="reveal-verdict"></div>
+                <p class="reveal-why" id="reveal-why"></p>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button class="game-next-btn" id="game-next" style="display:none;" onclick="nextScenario()">Next scenario &#8594;</button>
+            <div id="game-end" style="display:none;">
+                <p class="body-text" style="text-align:center; margin-bottom:0.5rem;"><strong id="final-score"></strong></p>
+                <p class="body-text" style="text-align:center; font-size:0.88rem;">Most scenarios need both. If you got some wrong, that's the lesson working.</p>
+            </div>
+            <button class="game-next-btn" id="game-reset" style="display:none;" onclick="resetGame()">Play again</button>
+        </div>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>Run this as a group vote. Read the scenario aloud, have everyone vote by raising one, two, or three fingers (vibes, both, growth). Let disagreements surface before revealing. The conversation that happens between the vote and the reveal is where the learning lives.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(2, navBtns[2])">&#8592; Growth</button>
+            <button onclick="showPage(4, navBtns[4])">Closing &#8594;</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== CLOSING ======================== -->
+    <div class="page">
+
+        <div class="section-label">Discussion</div>
+        <h2><span class="timing">8 to 10 min</span>Group questions</h2>
+
+        <div class="questions">
+            <div class="question">
+                <div class="question-label">Question 1</div>
+                <div class="question-text">Is there a difference between accepting something and giving up on it?</div>
+                <div class="question-note">Let the group wrestle with this. Many teens equate acceptance with resignation, especially around body image. Don't resolve it for them. If someone says "accepting my body feels like giving up," sit with that. Ask the group: "Does anyone see it differently?"</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Question 2</div>
+                <div class="question-text">When does pushing yourself help, and when does it make things worse?</div>
+                <div class="question-note">Directly relevant to exercise compulsion, perfectionism, and restriction as control, without naming those behaviors. If the conversation stays in school or sports territory, that's fine. The skill transfers.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Question 3</div>
+                <div class="question-text">If your recovery had a vibe check right now, what would it say?</div>
+                <div class="question-note">Teens can answer this with humor or sincerity. Both are valid. Follow up: "Is that something you need to accept right now, or something you want to shift?" This brings the session's core concept back into personal territory.</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label warm">This week</div>
+        <h2><span class="timing">3 to 5 min</span>Pick one</h2>
+        <p class="body-text">Choose one thing to practice before next group. You're not committing to a lifestyle change. You're running a one-week experiment.</p>
+
+        <div class="options-grid">
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Notice without fixing</div>
+                <div class="option-desc">One moment this week where something is uncomfortable and you just let it be there.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">One willing move</div>
+                <div class="option-desc">Do one thing you've been avoiding. Not the biggest thing. Just one.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Catch the "but"</div>
+                <div class="option-desc">When you hear yourself say "I know, but..." notice what comes after. That's where the work is.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Name the vibe</div>
+                <div class="option-desc">Once a day, check in: do I need vibes or growth right now? No action required. Just notice.</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Checkout</div>
+        <h2>One sentence</h2>
+        <p class="body-text">Before we close: one thing you're taking from today, and one concrete thing you'll do differently this week. Be specific. "I'll try harder" doesn't count.</p>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>Push for specificity. "I'll practice acceptance" is too vague. "I'll try not to body-check after lunch on Tuesday" is specific. The concrete version is the one they'll actually remember.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(3, navBtns[3])">&#8592; The Game</button>
+            <button class="ghost">Next &#8594;</button>
+        </div>
+
+        <div class="footer">
+            <strong>Crisis resources</strong><br>
+            988 Suicide &amp; Crisis Lifeline: call or text <strong>988</strong><br>
+            Crisis Text Line: text <strong>HOME</strong> to 741741
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const pages = document.querySelectorAll('.page');
+    const navBtns = document.querySelectorAll('.nav button');
+
+    function showPage(idx, btn) {
+        pages.forEach(p => p.classList.remove('active'));
+        navBtns.forEach(b => b.classList.remove('active'));
+        pages[idx].classList.add('active');
+        navBtns[idx].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAcc(header) {
+        header.parentElement.classList.toggle('open');
+    }
+
+    function selectOption(el) {
+        el.classList.toggle('selected');
+    }
+
+    /* ---- Voting Game ---- */
+    const scenarios = [
+        {
+            text: "You had a rough meal and your brain won't shut up about it.",
+            answer: "middle",
+            verdictText: "Both",
+            why: "The meal was hard. That's real, and fighting that fact won't change it. But you still have the next hour ahead of you, and that's where a skill comes in. Accept the hard meal, then use a tool to get through what's next.",
+            tricky: false
+        },
+        {
+            text: "Your jeans don't fit the way they used to.",
+            answer: "left",
+            verdictText: "Vibes",
+            why: "This is a fact. Your body changed. Fighting that fact keeps you stuck in a loop of checking, comparing, and measuring. Sitting with it, without building a story about what it means, is the harder move and the more useful one.",
+            tricky: false
+        },
+        {
+            text: "You keep canceling plans with friends because you don't feel like going.",
+            answer: "right",
+            verdictText: "Growth",
+            why: "The urge to cancel is real, and there's nothing wrong with noticing it. But the pattern is isolation, and isolation feeds the eating disorder. This is a moment for opposite action: go anyway, even for twenty minutes.",
+            tricky: false
+        },
+        {
+            text: "Someone in your life said something about your body.",
+            answer: "middle",
+            verdictText: "Both",
+            why: "You can't unsay what they said. That part needs acceptance. But you can decide what to do about it: set a boundary, talk to someone you trust, or let it go because this person's opinion isn't worth the energy. The choice is the growth part.",
+            tricky: false
+        },
+        {
+            text: "You skipped a skill you know works because it felt pointless in the moment.",
+            answer: "right",
+            verdictText: "Growth",
+            why: "The feeling of pointlessness was real. But acting on it is willfulness: letting the feeling make the decision. Opposite action means trying the skill anyway, especially when your brain says it won't help. That's where willingness lives.",
+            tricky: false
+        },
+        {
+            text: "Recovery feels boring and you miss the intensity of the eating disorder.",
+            answer: "left",
+            verdictText: "Vibes",
+            why: "This is one of the things people rarely say out loud. The missing is real. The boredom is real. Recovery can feel flat compared to what came before. Accepting that, without letting it pull you backward, is some of the hardest acceptance work there is.",
+            tricky: true
+        },
+        {
+            text: "Your treatment team wants you to take a step you're not ready for.",
+            answer: "middle",
+            verdictText: "Both",
+            why: "Accept that you're not ready. That feeling is information, not weakness. And then communicate it honestly, rather than just complying or refusing. Saying 'I'm not there yet, and here's what I need' is vibes and growth at the same time.",
+            tricky: true
+        }
+    ];
+
+    let gameIndex = 0;
+    let gameScore = 0;
+    let gameAnswered = false;
+
+    function loadScenario(i) {
+        const s = scenarios[i];
+        gameAnswered = false;
+        document.getElementById('scenario-text').textContent = s.text;
+        document.getElementById('scenario-tricky').style.display = s.tricky ? 'inline-block' : 'none';
+        document.getElementById('reveal-panel').classList.remove('show');
+        document.getElementById('reveal-verdict').textContent = '';
+        document.getElementById('reveal-why').textContent = '';
+        const leftBtn = document.getElementById('btn-left');
+        const midBtn = document.getElementById('btn-middle');
+        const rightBtn = document.getElementById('btn-right');
+        leftBtn.disabled = false;
+        midBtn.disabled = false;
+        rightBtn.disabled = false;
+        leftBtn.className = 'vote-btn extreme-left';
+        midBtn.className = 'vote-btn middle-btn';
+        rightBtn.className = 'vote-btn extreme-right';
+        document.getElementById('game-next').style.display = 'none';
+        document.getElementById('game-reset').style.display = 'none';
+        document.getElementById('game-end').style.display = 'none';
+        document.getElementById('game-n').textContent = i + 1;
+        document.getElementById('game-bar').style.width = (i / scenarios.length * 100) + '%';
+    }
+
+    function vote(choice) {
+        if (gameAnswered) return;
+        gameAnswered = true;
+        const s = scenarios[gameIndex];
+        const isCorrect = choice === s.answer;
+        if (isCorrect) gameScore++;
+
+        const leftBtn = document.getElementById('btn-left');
+        const midBtn = document.getElementById('btn-middle');
+        const rightBtn = document.getElementById('btn-right');
+        leftBtn.disabled = true;
+        midBtn.disabled = true;
+        rightBtn.disabled = true;
+
+        const btnMap = { left: leftBtn, middle: midBtn, right: rightBtn };
+        const correctBtn = btnMap[s.answer];
+        correctBtn.classList.add('correct');
+        if (!isCorrect) {
+            btnMap[choice].classList.add('wrong');
+        }
+
+        const verdictEl = document.getElementById('reveal-verdict');
+        verdictEl.textContent = s.verdictText;
+        verdictEl.className = 'reveal-verdict ' + (s.answer === 'middle' ? 'is-middle' : 'is-extreme');
+        document.getElementById('reveal-why').textContent = s.why;
+        document.getElementById('reveal-panel').classList.add('show');
+        document.getElementById('game-right').textContent = gameScore;
+
+        if (gameIndex < scenarios.length - 1) {
+            document.getElementById('game-next').style.display = 'inline-block';
+        } else {
+            document.getElementById('game-bar').style.width = '100%';
+            document.getElementById('final-score').textContent = gameScore + ' out of ' + scenarios.length;
+            document.getElementById('game-end').style.display = 'block';
+            document.getElementById('game-reset').style.display = 'inline-block';
+        }
+    }
+
+    function nextScenario() {
+        gameIndex++;
+        loadScenario(gameIndex);
+    }
+
+    function resetGame() {
+        gameIndex = 0;
+        gameScore = 0;
+        document.getElementById('game-right').textContent = 0;
+        loadScenario(0);
+    }
+
+    loadScenario(0);
+</script>
+
+</body>
+</html>
